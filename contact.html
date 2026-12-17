@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{brand} — 문의하기</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">홈</a> › 문의하기</p>
+      <p class="eyebrow">CONTACT</p>
+      <h1>무엇이든 <span class="hl">편하게</span> 물어보세요</h1>
+      <p class="lead">글로 쓰기 어려우시면 전화 주셔도 좋아요. 천천히 안내해 드릴게요.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container grid g2" style="align-items:start">
+      <div class="card reveal">
+        <form class="form" id="contact-form">
+          <div>
+            <label>어떤 문의인가요?</label>
+            <div class="chips">
+              <label><input type="radio" name="type" value="참여" checked><span>어르신 참여</span></label>
+              <label><input type="radio" name="type" value="가족"><span>가족 상담</span></label>
+              <label><input type="radio" name="type" value="기관"><span>기관 도입</span></label>
+              <label><input type="radio" name="type" value="강사"><span>강사 지원</span></label>
+            </div>
+          </div>
+          <div><label for="f-name">성함</label><input id="f-name" name="name" required placeholder="예) 홍길동"></div>
+          <div><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" required placeholder="예) 010-0000-0000"></div>
+          <div><label for="f-area">사는 곳 / 기관 지역</label><input id="f-area" name="area" placeholder="예) 경기도 ○○시"></div>
+          <div><label for="f-msg">하고 싶은 말씀</label><textarea id="f-msg" name="msg" placeholder="궁금한 점을 자유롭게 적어 주세요"></textarea></div>
+          <button type="submit" class="btn btn-main">문의 보내기</button>
+        </form>
+        <div class="form-done" id="form-done">문의가 접수되었어요(시연용 화면). 실제 운영 시 메일·구글폼 등과 연결해 주세요.</div>
+      </div>
+
+      <div class="reveal">
+        <div class="card" style="margin-bottom:20px">
+          <div class="icon">📞</div><h3>전화 상담</h3>
+          <p style="font-size:1.5rem;font-weight:800;color:var(--ink)" data-phone></p>
+          <p>평일 오전 9시 ~ 오후 6시</p>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="icon">✉️</div><h3>이메일</h3>
+          <p style="font-weight:700;color:var(--ink)" data-email></p>
+        </div>
+        <div class="card" style="border-top:8px solid var(--c-care)">
+          <p class="num" style="color:var(--c-care)">COMING SOON</p>
+          <h3><span data-brand></span> care</h3>
+          <p>집으로 찾아가는 1:1 활동 서비스를 준비하고 있어요. 관심 있으시면 문의에 남겨 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/site.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector("[data-phone]").textContent = BRAND.phone;
+    document.querySelector("[data-email]").textContent = BRAND.email;
+    document.getElementById("contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      e.target.style.display = "none";
+      document.getElementById("form-done").style.display = "block";
+    });
+  });
+</script>
+</body>
+</html>
