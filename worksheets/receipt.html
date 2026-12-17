@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출력 도안 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/print.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero no-print">
+    <div class="container" id="sheet-head"></div>
+  </section>
+
+  <section class="section tight sheet-section">
+    <div class="container" id="sheet"></div>
+  </section>
+
+  <section class="section tight bg-2 no-print">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 도안도 출력해 보세요</h2>
+      <div class="other-games" id="sheet-others"></div>
+      <div class="btn-row"><a href="../brain.html#print" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script src="../js/worksheet.js"></script>
+<script>
+{
+const ITEMS = [["사과", 1000, 3000], ["우유", 1500, 3000], ["달걀", 4000, 7000], ["배추", 2000, 4000], ["감자", 1000, 3000],
+  ["고등어", 3000, 6000], ["양파", 1000, 2500], ["식빵", 2000, 4000], ["두부", 1000, 2000], ["바나나", 2000, 4000], ["대파", 1500, 3000], ["콩나물", 1000, 2000]];
+const won = n => n.toLocaleString("ko-KR");
+SheetMaker.mount("receipt", {
+  build(lv) {
+    const unit = lv === 0 ? 1000 : 500;
+    const qs = [...Array([4, 6, 4][lv])].map(() => {
+      const items = pick(ITEMS, lv === 0 ? 2 : 3).map(([n, a, b]) => ({ n, p: Math.round((a + Math.random() * (b - a)) / unit) * unit }));
+      const sum = items.reduce((s, i) => s + i.p, 0);
+      const paid = lv === 2 ? (sum <= 10000 ? 10000 : 20000) : 0;
+      return { items, sum, paid };
+    });
+    const card = (q, k, ans) => `<div class="receipt">
+      <div class="r-head">영수증 ${k + 1}</div>
+      ${q.items.map(i => `<div class="r-row"><span>${i.n}</span><b>${won(i.p)}원</b></div>`).join("")}
+      <div class="r-row total"><span>합계</span><b>${ans ? `<em>${won(q.sum)}</em>` : `<i></i>`}원</b></div>
+      ${q.paid ? `<div class="r-row"><span>낸 돈</span><b>${won(q.paid)}원</b></div>
+      <div class="r-row total"><span>거스름돈</span><b>${ans ? `<em>${won(q.paid - q.sum)}</em>` : `<i></i>`}원</b></div>` : ""}
+    </div>`;
+    return {
+      guide: lv === 2 ? "물건값을 모두 더해 합계를 쓰고, 낸 돈에서 합계를 빼서 거스름돈을 써 주세요." : "물건값을 모두 더해 합계 칸에 써 주세요.",
+      body: `<div class="receipts">${qs.map((q, k) => card(q, k, false)).join("")}</div>`,
+      answer: `<div class="receipts">${qs.map((q, k) => card(q, k, true)).join("")}</div>`
+    };
+  }
+});
+}
+</script>
+</body>
+</html>

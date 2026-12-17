@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>두뇌 놀이 — {brand}</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css">
 </head>
 <body data-page="brain" style="--accent:var(--c-class)">
 <header id="site-header"></header>
@@ -15,14 +16,21 @@
       <p class="breadcrumb"><a href="index.html">홈</a> › <a href="programs.html">활동 프로그램</a> › 두뇌 놀이</p>
       <p class="eyebrow"><span data-brand></span> class · 두뇌 놀이</p>
       <h1>매일 5분,<br><span style="color:var(--c-class)">즐겁게 깨우는</span> 두뇌 놀이</h1>
-      <p class="lead">집에서도, 센터에서도 화면을 눌러 바로 할 수 있어요. 놀이마다 처음·익숙·도전 3단계가 있어요.</p>
+      <p class="lead">화면으로 바로 하는 <b>디지털 게임</b>과, 인쇄해서 연필로 푸는 <b>출력 도안</b>을 함께 준비했어요. 모두 처음·익숙·도전 3단계예요.</p>
     </div>
   </section>
 
   <section class="section tight" style="padding-top:0">
     <div class="container">
       <p class="brain-notice" id="brain-notice"></p>
+      <nav class="brain-tabs" aria-label="두뇌 놀이 종류">
+        <a href="#digital">📱 화면으로 하는 디지털 게임</a>
+        <a href="#print">🖨️ 종이로 하는 출력 도안</a>
+      </nav>
+      <div class="list-title" id="digital"><h2>📱 디지털 게임</h2><span>휴대폰·태블릿·컴퓨터로 바로</span></div>
       <div class="game-list" id="brain-list"></div>
+      <div class="list-title" id="print" style="margin-top:60px"><h2>🖨️ 출력 도안</h2><span>A4로 인쇄해 연필로 · 열 때마다 새 문제</span></div>
+      <div class="game-list" id="sheet-list"></div>
     </div>
   </section>
 
@@ -41,7 +49,7 @@
   <section class="section tight">
     <div class="container">
       <div class="cta-band reveal">
-        <div><h2 style="margin:0">센터에서 단체로 하고 싶다면?</h2><p>큰 화면 진행용 자료와 활동지를 함께 안내해 드려요.</p></div>
+        <div><h2 style="margin:0">센터에서 단체로 하고 싶다면?</h2><p>출력 도안을 인원수만큼 인쇄해 수업 활동지로 쓰실 수 있어요.</p></div>
         <a href="contact.html" class="btn btn-main">도입 문의 →</a>
       </div>
     </div>
@@ -51,5 +59,6 @@
 <footer id="site-footer"></footer>
 <script src="js/site.js"></script>
 <script src="js/brain.js"></script>
+<script src="js/worksheet.js"></script>
 </body>
 </html>

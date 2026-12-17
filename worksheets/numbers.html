@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출력 도안 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/print.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero no-print">
+    <div class="container" id="sheet-head"></div>
+  </section>
+
+  <section class="section tight sheet-section">
+    <div class="container" id="sheet"></div>
+  </section>
+
+  <section class="section tight bg-2 no-print">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 도안도 출력해 보세요</h2>
+      <div class="other-games" id="sheet-others"></div>
+      <div class="btn-row"><a href="../brain.html#print" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script src="../js/worksheet.js"></script>
+<script>
+{
+SheetMaker.mount("numbers", {
+  build(lv) {
+    const size = [3, 4, 5][lv], n = size * size;
+    const grid = shuffle([...Array(n)].map((_, i) => i + 1));
+    const rows = [...Array(5)].map(() => {
+      const step = lv === 0 ? 1 : lv === 1 ? pick([2, 5, 10], 1)[0] : pick([3, 4, 6, -2, -5], 1)[0];
+      const start = step < 0 ? 40 + Math.floor(Math.random() * 30) : 1 + Math.floor(Math.random() * (lv === 0 ? 20 : 15));
+      const seq = [...Array(6)].map((_, i) => start + step * i);
+      const hide = shuffle([1, 2, 3, 4]).slice(0, lv === 2 ? 2 : 1);
+      return { seq, hide };
+    });
+    const guide = `<b>①</b> 1부터 ${n}까지 차례대로 찾아 동그라미를 쳐 보세요. 소리 내어 읽으면 더 좋아요.<br><b>②</b> 규칙을 찾아 빈칸에 알맞은 숫자를 써 주세요.`;
+    const body = `
+      <div class="schulte" style="--n:${size}">${grid.map(v => `<span>${v}</span>`).join("")}</div>
+      <div class="seq-list">${rows.map((r, k) => `<div class="seq"><b>${k + 1}.</b>${r.seq.map((v, i) => r.hide.includes(i) ? `<span class="box"></span>` : `<span>${v}</span>`).join("")}</div>`).join("")}</div>`;
+    const answer = `<p class="ans-note">② 빈칸 정답</p><div class="seq-list">${rows.map((r, k) => `<div class="seq"><b>${k + 1}.</b>${r.seq.map((v, i) => r.hide.includes(i) ? `<span class="box filled">${v}</span>` : `<span>${v}</span>`).join("")}</div>`).join("")}</div>`;
+    return { guide, body, answer };
+  }
+});
+}
+</script>
+</body>
+</html>

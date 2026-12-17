@@ -15,15 +15,15 @@ const BRAIN = {
 };
 
 const GAMES = [
-  { id: "memory",  title: "같은 그림 찾기",   icon: "🃏", skill: "기억력",   minutes: 5, tier: "free",
+  { id: "memory", sheet: "match",  title: "같은 그림 찾기",   icon: "🃏", skill: "기억력",   minutes: 5, tier: "free",
     desc: "카드를 뒤집어 같은 그림 두 장을 찾아요." },
-  { id: "numbers", title: "숫자 차례로 누르기", icon: "🔢", skill: "집중력",   minutes: 3, tier: "free",
+  { id: "numbers", sheet: "numbers", title: "숫자 차례로 누르기", icon: "🔢", skill: "집중력",   minutes: 3, tier: "free",
     desc: "흩어진 숫자를 1부터 차례대로 눌러요." },
-  { id: "colors",  title: "글자 색깔 맞히기",  icon: "🎨", skill: "주의력",   minutes: 4, tier: "premium",
+  { id: "colors", sheet: "coloring",  title: "글자 색깔 맞히기",  icon: "🎨", skill: "주의력",   minutes: 4, tier: "premium",
     desc: "글자의 뜻이 아니라 칠해진 색을 골라요." },
-  { id: "proverb", title: "속담 이어 말하기",  icon: "📜", skill: "언어·기억", minutes: 5, tier: "premium",
+  { id: "proverb", sheet: "proverb", title: "속담 이어 말하기",  icon: "📜", skill: "언어·기억", minutes: 5, tier: "premium",
     desc: "앞부분을 보고 속담의 뒷말을 찾아요." },
-  { id: "market",  title: "시장 장보기 계산",  icon: "🧺", skill: "계산력",   minutes: 5, tier: "premium",
+  { id: "market", sheet: "receipt",  title: "시장 장보기 계산",  icon: "🧺", skill: "계산력",   minutes: 5, tier: "premium",
     desc: "장바구니 물건값을 더하고 거스름돈을 셈해요." }
 ];
 
@@ -91,7 +91,8 @@ const BrainGame = {
       <p class="breadcrumb"><a href="../index.html">홈</a> › <a href="../brain.html">두뇌 놀이</a> › ${g.title}</p>
       <p class="eyebrow" style="--accent:var(--c-class)">${g.skill} 놀이 · 약 ${g.minutes}분</p>
       <h1>${g.icon} ${g.title}</h1>
-      <p class="lead">${g.desc}</p>`;
+      <p class="lead">${g.desc}</p>
+      <div class="btn-row" style="margin-top:20px"><a class="btn btn-ghost" href="../worksheets/${g.sheet}.html">🖨️ 종이 도안으로 하기</a></div>`;
     document.title = `${g.title} — 두뇌 놀이 | ${BRAND.name}`;
     this.renderOthers(id);
 
@@ -161,8 +162,8 @@ const BrainGame = {
     pickLevel();
   },
 
-  lock(root, g) {
-    const free = GAMES.filter(x => x.tier === "free");
+  lock(root, g, list = GAMES) {
+    const free = list.filter(x => x.tier === "free");
     root.innerHTML = `
       <div class="game-panel center lock">
         <div class="result-emoji" aria-hidden="true">🔒</div>
@@ -171,7 +172,7 @@ const BrainGame = {
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-main" href="../${BRAIN.subscribeHref}">멤버십 알아보기</a>
         </div>
-        <p style="margin-top:30px;font-weight:700">무료로 할 수 있는 놀이</p>
+        <p style="margin-top:30px;font-weight:700">무료로 할 수 있는 것</p>
         <div class="btn-row" style="justify-content:center;margin-top:12px">
           ${free.map(f => `<a class="btn btn-ghost" href="${f.id}.html">${f.icon} ${f.title}</a>`).join("")}
         </div>

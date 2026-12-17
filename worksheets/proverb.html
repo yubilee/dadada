@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출력 도안 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/print.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero no-print">
+    <div class="container" id="sheet-head"></div>
+  </section>
+
+  <section class="section tight sheet-section">
+    <div class="container" id="sheet"></div>
+  </section>
+
+  <section class="section tight bg-2 no-print">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 도안도 출력해 보세요</h2>
+      <div class="other-games" id="sheet-others"></div>
+      <div class="btn-row"><a href="../brain.html#print" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script src="../js/worksheet.js"></script>
+<script>
+{
+const PROVERBS = [
+  ["가는 말이 고와야", "오는 말이 곱다"], ["원숭이도", "나무에서 떨어진다"], ["낮말은 새가 듣고", "밤말은 쥐가 듣는다"],
+  ["티끌 모아", "태산"], ["세 살 버릇", "여든까지 간다"], ["백지장도", "맞들면 낫다"], ["고래 싸움에", "새우 등 터진다"],
+  ["소 잃고", "외양간 고친다"], ["돌다리도", "두들겨 보고 건너라"], ["등잔 밑이", "어둡다"], ["발 없는 말이", "천 리 간다"],
+  ["하늘이 무너져도", "솟아날 구멍이 있다"], ["콩 심은 데 콩 나고", "팥 심은 데 팥 난다"], ["열 번 찍어", "안 넘어가는 나무 없다"],
+  ["우물 안", "개구리"], ["누워서", "떡 먹기"], ["빈 수레가", "요란하다"], ["윗물이 맑아야", "아랫물이 맑다"]
+];
+SheetMaker.mount("proverb", {
+  build(lv) {
+    const n = [6, 8, 10][lv];
+    const qs = pick(PROVERBS, n);
+    const bank = lv === 0 ? shuffle(qs.map(q => q[1])) : lv === 1 ? shuffle([...qs.map(q => q[1]), ...pick(PROVERBS.filter(p => !qs.includes(p)), 3).map(p => p[1])]) : null;
+    const guide = bank ? "아래 &lt;보기&gt;에서 알맞은 말을 골라 빈칸에 써 주세요." : "속담의 뒷말을 떠올려 빈칸에 직접 써 주세요.";
+    const body = `${bank ? `<div class="word-bank"><b>보기</b>${bank.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
+      <ol class="fill-list">${qs.map(q => `<li><span>${q[0]}</span><i class="line"></i></li>`).join("")}</ol>`;
+    const answer = `<ol class="fill-list">${qs.map(q => `<li><span>${q[0]}</span><i class="line filled">${q[1]}</i></li>`).join("")}</ol>`;
+    return { guide, body, answer };
+  }
+});
+}
+</script>
+</body>
+</html>

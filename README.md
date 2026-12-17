@@ -34,6 +34,8 @@ js/site.js     공통 설정 — 브랜드명, 메뉴, 서브 브랜드, 연락�
 
 ## 두뇌 놀이 (무료 → 유료 전환 구조)
 
+### 디지털 게임
+
 ```
 brain.html          두뇌 놀이 목록
 games/memory.html   같은 그림 찾기   (무료)
@@ -44,8 +46,20 @@ games/market.html   시장 장보기 계산  (멤버십 예정)
 js/brain.js         설정 + 공통 엔진 (단계 선택, 결과, 최고 기록, 잠금 화면)
 ```
 
+### 출력 도안 (A4 인쇄용, 열 때마다 새 문제)
+
+```
+worksheets/match.html     같은 그림 짝 잇기     (무료)
+worksheets/numbers.html   숫자 찾기·빈칸 채우기  (멤버십 예정)
+worksheets/coloring.html  꽃 만다라 색칠        (무료)
+worksheets/proverb.html   속담 빈칸 쓰기        (멤버십 예정)
+worksheets/receipt.html   장보기 영수증 계산     (멤버십 예정)
+js/worksheet.js           도안 설정 + 공통 엔진 (단계, 새로 만들기, 정답지, 인쇄)
+css/print.css             종이 미리보기 + A4 인쇄 규칙
+```
+
 - **유료 전환**: `js/brain.js`의 `BRAIN.paywall`을 `true`로 바꾸면 `tier: "premium"` 놀이가 잠깁니다.
-- **무료/유료 지정**: `GAMES` 각 항목의 `tier` 값을 `"free"` 또는 `"premium"`으로 지정
+- **무료/유료 지정**: `GAMES`(게임)·`WORKSHEETS`(도안) 각 항목의 `tier` 값을 `"free"` 또는 `"premium"`으로 지정
 - **미리보기**: 주소 뒤에 `?paywall=on`을 붙이면 유료 전환 후 화면을 미리 볼 수 있어요 (예: `brain.html?paywall=on`)
 - **놀이 추가**: `GAMES`에 한 줄 추가 + `games/` 폴더에 html 1개 (기존 파일 복사 후 게임 코드만 교체)
 - ⚠️ 지금의 멤버 확인(`Access.isMember`)은 자리만 잡아 둔 것입니다. 실제 유료 운영 시에는 로그인·결제 서비스와 서버 쪽 확인을 연결해야 콘텐츠가 안전하게 보호됩니다.
