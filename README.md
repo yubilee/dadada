@@ -32,6 +32,24 @@ js/site.js     공통 설정 — 브랜드명, 메뉴, 서브 브랜드, 연락�
 - **페이지 추가**: 기존 html 파일을 복사 → `<body data-page="새id">` 변경 → `NAV` 배열에 한 줄 추가
 - **색상 변경**: `css/style.css`의 `--c-main`, `--c-class` 등 변수 수정
 
+## 두뇌 놀이 (무료 → 유료 전환 구조)
+
+```
+brain.html          두뇌 놀이 목록
+games/memory.html   같은 그림 찾기   (무료)
+games/numbers.html  숫자 차례로 누르기 (무료)
+games/colors.html   글자 색깔 맞히기  (멤버십 예정)
+games/proverb.html  속담 이어 말하기  (멤버십 예정)
+games/market.html   시장 장보기 계산  (멤버십 예정)
+js/brain.js         설정 + 공통 엔진 (단계 선택, 결과, 최고 기록, 잠금 화면)
+```
+
+- **유료 전환**: `js/brain.js`의 `BRAIN.paywall`을 `true`로 바꾸면 `tier: "premium"` 놀이가 잠깁니다.
+- **무료/유료 지정**: `GAMES` 각 항목의 `tier` 값을 `"free"` 또는 `"premium"`으로 지정
+- **미리보기**: 주소 뒤에 `?paywall=on`을 붙이면 유료 전환 후 화면을 미리 볼 수 있어요 (예: `brain.html?paywall=on`)
+- **놀이 추가**: `GAMES`에 한 줄 추가 + `games/` 폴더에 html 1개 (기존 파일 복사 후 게임 코드만 교체)
+- ⚠️ 지금의 멤버 확인(`Access.isMember`)은 자리만 잡아 둔 것입니다. 실제 유료 운영 시에는 로그인·결제 서비스와 서버 쪽 확인을 연결해야 콘텐츠가 안전하게 보호됩니다.
+
 ## 접근성
 
 - 기본 글자 18px, 버튼 높이 60px

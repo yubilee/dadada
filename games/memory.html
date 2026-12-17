@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두뇌 놀이 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero">
+    <div class="container" id="game-head"></div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container" id="game"></div>
+  </section>
+
+  <section class="section tight bg-2">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 두뇌 놀이도 해 보세요</h2>
+      <div class="other-games" id="game-others"></div>
+      <div class="btn-row"><a href="../brain.html" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script>
+{
+const PICS = ["🍎","🍌","🍇","🍓","🍑","🍉","🍐","🍊","🥕","🌽"];
+const PAIRS = [4, 6, 8];
+BrainGame.mount("memory", {
+  start(lv, area, status, done) {
+    const n = PAIRS[lv];
+    const deck = shuffle(pick(PICS, n).flatMap(p => [p, p]));
+    let open = [], matched = 0, tries = 0, busy = false;
+    area.innerHTML = `<div class="mem-grid cols-${n === 4 ? 4 : 4}">${deck.map((p, i) =>
+      `<button class="mem-card" data-i="${i}" aria-label="${i + 1}번 카드"><span class="back">?</span><span class="front">${p}</span></button>`).join("")}</div>`;
+    const cards = [...area.querySelectorAll(".mem-card")];
+    const upd = () => status(`찾은 짝 ${matched} / ${n} · 시도 ${tries}번`);
+    upd();
+    cards.forEach(c => c.addEventListener("click", () => {
+      if (busy || c.classList.contains("flip")) return;
+      c.classList.add("flip"); c.setAttribute("aria-label", deck[c.dataset.i]);
+      open.push(c);
+      if (open.length < 2) return;
+      tries++; busy = true;
+      const [a, b] = open;
+      if (deck[a.dataset.i] === deck[b.dataset.i]) {
+        a.classList.add("done"); b.classList.add("done"); open = []; busy = false; matched++; upd();
+        if (matched === n) setTimeout(() => done({ score: n, total: n, extra: ["뒤집은 횟수", tries + "번"] }), 600);
+      } else {
+        upd();
+        setTimeout(() => { a.classList.remove("flip"); b.classList.remove("flip"); open = []; busy = false; }, 1100);
+      }
+    }));
+  }
+});
+}
+</script>
+</body>
+</html>

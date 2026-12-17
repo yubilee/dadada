@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두뇌 놀이 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero">
+    <div class="container" id="game-head"></div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container" id="game"></div>
+  </section>
+
+  <section class="section tight bg-2">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 두뇌 놀이도 해 보세요</h2>
+      <div class="other-games" id="game-others"></div>
+      <div class="btn-row"><a href="../brain.html" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script>
+{
+const ITEMS = [
+  ["🍎", "사과"], ["🥛", "우유"], ["🥚", "달걀"], ["🥬", "배추"], ["🥔", "감자"],
+  ["🐟", "고등어"], ["🧅", "양파"], ["🍞", "식빵"], ["🫘", "두부"], ["🍌", "바나나"]
+];
+const won = n => n.toLocaleString("ko-KR") + "원";
+const price = lv => lv === 0 ? (1 + Math.floor(Math.random() * 5)) * 1000 : (2 + Math.floor(Math.random() * 13)) * 500;
+BrainGame.mount("market", {
+  start(lv, area, status, done) {
+    const qs = [...Array(5)].map(() => {
+      const items = pick(ITEMS, lv === 0 ? 2 : 3).map(([e, n]) => ({ e, n, p: price(lv) }));
+      const sum = items.reduce((a, b) => a + b.p, 0);
+      const change = lv === 2, paid = sum < 10000 ? 10000 : 20000;
+      const answerV = change ? paid - sum : sum;
+      const step = lv === 0 ? 1000 : 500;
+      const set = new Set([answerV]);
+      while (set.size < 4) { const d = (Math.floor(Math.random() * 4) + 1) * step * (Math.random() < .5 ? -1 : 1); if (answerV + d > 0) set.add(answerV + d); }
+      return { items, sum, change, paid, answerV, opts: shuffle([...set]) };
+    });
+    runQuiz(area, status, done, qs, (q, el, answer) => {
+      el.innerHTML = `<p class="game-ask">${q.change ? `${won(q.paid)}을 내면 <b>거스름돈</b>은 얼마일까요?` : "모두 <b>얼마</b>일까요?"}</p>
+        <div class="basket">${q.items.map(i => `<div class="item"><span>${i.e}</span><b>${i.n}</b><em>${won(i.p)}</em></div>`).join("")}
+          ${q.change ? `<div class="item pay"><span>💵</span><b>낸 돈</b><em>${won(q.paid)}</em></div>` : ""}</div>
+        <div class="choice-row">${q.opts.map(o => `<button class="choice" data-v="${o}">${won(o)}</button>`).join("")}</div>`;
+      const btns = [...el.querySelectorAll(".choice")];
+      btns.forEach(b => b.addEventListener("click", () => markChoice(btns, b.dataset.v, q.answerV, () => answer(+b.dataset.v === q.answerV))));
+    });
+  }
+});
+}
+</script>
+</body>
+</html>

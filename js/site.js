@@ -33,12 +33,17 @@ const FAMILY = [
 const NAV = [
   { id: "about",    label: "dadada 소개",  href: "about.html" },
   { id: "programs", label: "활동 프로그램", href: "programs.html" },
+  { id: "brain",    label: "두뇌 놀이",    href: "brain.html" },
   { id: "together", label: "함께하기",     href: "together.html" },
   { id: "connect",  label: "기관·강사",    href: "connect.html" },
   { id: "contact",  label: "문의하기",     href: "contact.html", cta: true }
 ];
 
 /* ---------- 이하 렌더링 코드 (수정할 필요 없음) ---------- */
+/* 하위 폴더(예: games/) 페이지는 <body data-base="../"> 로 경로를 맞춥니다 */
+const BASE = (document.body && document.body.dataset.base) || "";
+const u = href => BASE + href;
+
 function logoHTML(sub) {
   const dots = '<span class="logo-dots"><i></i><i></i><i></i></span>';
   const subTxt = sub ? ` <span class="logo-sub">${sub}</span>` : "";
@@ -50,11 +55,11 @@ function renderHeader() {
   if (!el) return;
   const current = document.body.dataset.page;
   const links = NAV.map(n =>
-    `<li><a href="${n.href}" class="${n.cta ? "nav-cta" : ""} ${n.id === current ? "is-active" : ""}"
+    `<li><a href="${u(n.href)}" class="${n.cta ? "nav-cta" : ""} ${n.id === current ? "is-active" : ""}"
         ${n.id === current ? 'aria-current="page"' : ""}>${n.label}</a></li>`).join("");
   el.innerHTML = `
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="${BRAND.name} 홈">${logoHTML()}</a>
+      <a href="${u("index.html")}" class="logo" aria-label="${BRAND.name} 홈">${logoHTML()}</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span><em>메뉴</em>
       </button>
@@ -88,12 +93,12 @@ function renderFooter() {
   const el = document.getElementById("site-footer");
   if (!el) return;
   const fam = FAMILY.map(f =>
-    `<li><a href="${f.page}"><b style="color:${f.color}">●</b> ${BRAND.name} ${f.label}${f.status === "soon" ? " <small>준비 중</small>" : ""}</a></li>`).join("");
-  const nav = NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("");
+    `<li><a href="${u(f.page)}"><b style="color:${f.color}">●</b> ${BRAND.name} ${f.label}${f.status === "soon" ? " <small>준비 중</small>" : ""}</a></li>`).join("");
+  const nav = NAV.map(n => `<li><a href="${u(n.href)}">${n.label}</a></li>`).join("");
   el.innerHTML = `
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="logo logo-light">${logoHTML()}</a>
+        <a href="${u("index.html")}" class="logo logo-light">${logoHTML()}</a>
         <p class="footer-slogan">${BRAND.slogan}</p>
       </div>
       <div><h4>브랜드</h4><ul>${fam}</ul></div>
@@ -116,7 +121,7 @@ function renderFooter() {
 function renderFamily() {
   document.querySelectorAll("[data-family]").forEach(box => {
     box.innerHTML = FAMILY.map(f => `
-      <a class="family-card ${f.status}" href="${f.page}" style="--accent:${f.color}">
+      <a class="family-card ${f.status}" href="${u(f.page)}" style="--accent:${f.color}">
         <span class="family-name">${BRAND.name}<b>${f.label}</b></span>
         <strong>${f.ko}</strong>
         <p>${f.desc}</p>

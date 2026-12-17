@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두뇌 놀이 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero">
+    <div class="container" id="game-head"></div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container" id="game"></div>
+  </section>
+
+  <section class="section tight bg-2">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 두뇌 놀이도 해 보세요</h2>
+      <div class="other-games" id="game-others"></div>
+      <div class="btn-row"><a href="../brain.html" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script>
+{
+const COLORS = [
+  { name: "빨강", hex: "#D23B2A" }, { name: "파랑", hex: "#2D64C8" },
+  { name: "초록", hex: "#23875A" }, { name: "노랑", hex: "#D9A300" }, { name: "보라", hex: "#7A4BB0" }
+];
+const Q = [8, 10, 12], OPTS = [3, 3, 4];
+BrainGame.mount("colors", {
+  start(lv, area, status, done) {
+    const qs = [...Array(Q[lv])].map(() => {
+      const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+      let word = ink;
+      if (lv === 2 || (lv === 1 && Math.random() < .5)) word = pick(COLORS.filter(c => c !== ink), 1)[0];
+      const opts = shuffle([ink, ...pick(COLORS.filter(c => c !== ink), OPTS[lv] - 1)]);
+      return { ink, word, opts };
+    });
+    runQuiz(area, status, done, qs, (q, el, answer) => {
+      const show = lv === 0
+        ? `<div class="color-dot" style="background:${q.ink.hex}"></div>`
+        : `<div class="color-word" style="color:${q.ink.hex}">${q.word.name}</div>`;
+      el.innerHTML = `<p class="game-ask">${lv === 0 ? "이 동그라미는 무슨 색일까요?" : "글자의 <b>뜻</b>이 아니라 <b>칠해진 색</b>을 골라 주세요"}</p>
+        ${show}
+        <div class="choice-row">${q.opts.map(o => `<button class="choice" data-v="${o.name}"><i style="background:${o.hex}"></i>${o.name}</button>`).join("")}</div>`;
+      const btns = [...el.querySelectorAll(".choice")];
+      btns.forEach(b => b.addEventListener("click", () => markChoice(btns, b.dataset.v, q.ink.name, () => answer(b.dataset.v === q.ink.name))));
+    });
+  }
+});
+}
+</script>
+</body>
+</html>

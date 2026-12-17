@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두뇌 놀이 — dadada</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="brain" data-base="../" style="--accent:var(--c-class)">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero game-hero">
+    <div class="container" id="game-head"></div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container" id="game"></div>
+  </section>
+
+  <section class="section tight bg-2">
+    <div class="container">
+      <h2 style="font-size:1.6rem">다른 두뇌 놀이도 해 보세요</h2>
+      <div class="other-games" id="game-others"></div>
+      <div class="btn-row"><a href="../brain.html" class="btn btn-ghost">← 두뇌 놀이 목록</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/site.js"></script>
+<script src="../js/brain.js"></script>
+<script>
+{
+const SIZES = [9, 16, 25];
+BrainGame.mount("numbers", {
+  start(lv, area, status, done) {
+    const n = SIZES[lv], cols = Math.sqrt(n);
+    let next = 1, miss = 0;
+    area.innerHTML = `<p class="game-ask">1부터 <b>${n}</b>까지 차례대로 눌러 주세요</p>
+      <div class="num-grid" style="--cols:${cols}">${shuffle([...Array(n)].map((_, i) => i + 1)).map(v =>
+      `<button class="num-btn" data-v="${v}">${v}</button>`).join("")}</div>`;
+    const upd = () => status(`다음 숫자 ${next > n ? "-" : next}`);
+    upd();
+    area.querySelectorAll(".num-btn").forEach(b => b.addEventListener("click", () => {
+      if (+b.dataset.v === next) {
+        b.classList.add("right"); b.disabled = true; next++; upd();
+        if (next > n) setTimeout(() => done({ score: n, total: n, extra: ["잘못 누른 횟수", miss + "번"] }), 400);
+      } else {
+        miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      }
+    }));
+  }
+});
+}
+</script>
+</body>
+</html>
