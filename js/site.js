@@ -9,6 +9,9 @@
 
 const BRAND = {
   name: "dadada",
+  logo: "img/logo.png",            // 밝은 배경용 로고
+  logoLight: "img/logo-white.png", // 어두운 배경용(흰색) 로고
+  favicon: "img/favicon.png",
   slogan: "다 같이, 다 함께, 다 해낼 수 있어요",
   email: "hello@dadada.kr",          // 예시 — 실제 정보로 교체
   phone: "000-0000-0000",            // 예시 — 실제 정보로 교체
@@ -44,10 +47,21 @@ const NAV = [
 const BASE = (document.body && document.body.dataset.base) || "";
 const u = href => BASE + href;
 
-function logoHTML(sub) {
-  const dots = '<span class="logo-dots"><i></i><i></i><i></i></span>';
+/* 로고 이미지 (light: 어두운 배경용 흰색 로고). 이미지가 없으면 글자 로고로 표시 */
+function logoHTML(sub, light) {
   const subTxt = sub ? ` <span class="logo-sub">${sub}</span>` : "";
+  const src = light ? BRAND.logoLight : BRAND.logo;
+  if (src) return `<img class="logo-img" src="${u(src)}" alt="${BRAND.name}">${subTxt}`;
+  const dots = '<span class="logo-dots"><i></i><i></i><i></i></span>';
   return `${dots}<span class="logo-word">${BRAND.name}</span>${subTxt}`;
+}
+
+/* 파비콘(브라우저 탭 아이콘) 자동 연결 */
+function addFavicon() {
+  if (!BRAND.favicon || document.querySelector('link[rel="icon"]')) return;
+  [["icon", BRAND.favicon], ["apple-touch-icon", "img/apple-touch-icon.png"]].forEach(([rel, href]) => {
+    const l = document.createElement("link"); l.rel = rel; l.href = u(href); document.head.appendChild(l);
+  });
 }
 
 function renderHeader() {
@@ -98,7 +112,7 @@ function renderFooter() {
   el.innerHTML = `
     <div class="container footer-grid">
       <div>
-        <a href="${u("index.html")}" class="logo logo-light">${logoHTML()}</a>
+        <a href="${u("index.html")}" class="logo logo-light">${logoHTML("", true)}</a>
         <p class="footer-slogan">${BRAND.slogan}</p>
       </div>
       <div><h4>브랜드</h4><ul>${fam}</ul></div>
@@ -147,5 +161,5 @@ function reveal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderHeader(); renderFooter(); renderFamily(); fillBrand(); reveal();
+  addFavicon(); renderHeader(); renderFooter(); renderFamily(); fillBrand(); reveal();
 });

@@ -76,3 +76,15 @@ css/print.css             종이 미리보기 + A4 인쇄 규칙
 - [ ] 연락처·사업자 정보 입력 (`js/site.js`)
 - [ ] 파트너 로고 추가
 - [ ] 문의 폼 실제 접수 연결 (구글폼·메일 등)
+
+## 로고
+
+```
+img/logo.png              기본 로고 (투명 배경, 밝은 바탕용)
+img/logo-white.png        흰색 로고 (어두운 바탕·푸터용)
+img/logo-mark.png         심볼(사람 셋)만 — SNS 프로필 등
+img/favicon.png           브라우저 탭 아이콘
+img/apple-touch-icon.png  휴대폰 홈 화면 아이콘
+```
+- 로고 파일을 바꾸려면 같은 이름으로 덮어쓰면 됩니다. 경로는 `js/site.js`의 `BRAND.logo`, `BRAND.logoLight`, `BRAND.favicon`.
+- 사이트 색은 로고(청록 #32A5A0 · 보라 #9067AF · 노랑 #F6DC9E)에 맞춰 `css/style.css` 맨 위 변수로 관리합니다.

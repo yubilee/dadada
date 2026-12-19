@@ -30,6 +30,7 @@
 .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2.5px solid #1a1a1a; padding-bottom: 8px; flex-wrap: wrap; }
 .sheet-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; }
 .sheet-brand .logo-word { font-size: 18pt; }
+.sheet-brand .logo-img { height: 12mm; }
 .sheet-brand .logo-dots i { width: 9px; height: 9px; }
 .sheet-brand > span:last-child { font-size: 11pt; color: #555; font-weight: 600; }
 .sheet-meta { display: flex; gap: 18px; font-size: 12pt; }
