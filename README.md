@@ -96,3 +96,4 @@ img/apple-touch-icon.png  휴대폰 홈 화면 아이콘
 - 들어갈 사진 목록과 파일 이름: [`img/photos-list.md`](img/photos-list.md) (출처 칸에 사진가·주소를 적어 두세요)
 - 사진·아이콘 목록과 그리는 함수: `js/media.js` (`photo()`, `obj()`, `ic()`), HTML에서는 `<figure data-photo="키">`, `<i data-ic="아이콘">`
 - 실제 수업 사진이 생기면 같은 파일 이름으로 덮어쓰기만 하면 됩니다.
+- **같은 그림 찾기**는 사진 대신 dadada가 직접 그린 과일·채소 일러스트 10종(`js/media.js`의 `ART`, SVG)을 씁니다. 사진 파일이 필요 없어요.

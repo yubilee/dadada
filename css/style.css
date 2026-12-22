@@ -460,3 +460,5 @@ details p { margin-top: 12px; color: var(--ink-2); }
 @media (max-width: 560px) {
   .card-photo, .prog-card .card-photo { margin: -26px -26px 18px; }
 }
+.mem-card .front:has(.art) { padding: 6%; }
+.mem-card .front .art { width: 100%; height: auto; }
