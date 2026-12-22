@@ -88,3 +88,11 @@ img/apple-touch-icon.png  휴대폰 홈 화면 아이콘
 ```
 - 로고 파일을 바꾸려면 같은 이름으로 덮어쓰면 됩니다. 경로는 `js/site.js`의 `BRAND.logo`, `BRAND.logoLight`, `BRAND.favicon`.
 - 사이트 색은 로고(청록 #32A5A0 · 보라 #9067AF · 노랑 #F6DC9E)에 맞춰 `css/style.css` 맨 위 변수로 관리합니다.
+
+## 사진 · 아이콘
+
+- 이모지는 모두 없앴어요. 장면·사물 자리는 **사진**, 버튼 속 작은 표시는 **선 아이콘**(Lucide, ISC 라이선스)을 씁니다.
+- 사진은 `img/photos/` 에 정해진 이름으로 넣으면 자동으로 나타나요. 파일이 없으면 연한 배경 + 아이콘(사물은 이름 글자)이 대신 보여요.
+- 들어갈 사진 목록과 파일 이름: [`img/photos-list.md`](img/photos-list.md) (출처 칸에 사진가·주소를 적어 두세요)
+- 사진·아이콘 목록과 그리는 함수: `js/media.js` (`photo()`, `obj()`, `ic()`), HTML에서는 `<figure data-photo="키">`, `<i data-ic="아이콘">`
+- 실제 수업 사진이 생기면 같은 파일 이름으로 덮어쓰기만 하면 됩니다.

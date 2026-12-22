@@ -28,11 +28,12 @@
 </main>
 
 <footer id="site-footer"></footer>
+<script src="../js/media.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/brain.js"></script>
 <script>
 {
-const PICS = ["🍎","🍌","🍇","🍓","🍑","🍉","🍐","🍊","🥕","🌽"];
+const PICS = ["apple","banana","grape","strawberry","peach","watermelon","pear","tangerine","carrot","corn"];
 const PAIRS = [4, 6, 8];
 BrainGame.mount("memory", {
   start(lv, area, status, done) {
@@ -40,13 +41,13 @@ BrainGame.mount("memory", {
     const deck = shuffle(pick(PICS, n).flatMap(p => [p, p]));
     let open = [], matched = 0, tries = 0, busy = false;
     area.innerHTML = `<div class="mem-grid cols-${n === 4 ? 4 : 4}">${deck.map((p, i) =>
-      `<button class="mem-card" data-i="${i}" aria-label="${i + 1}번 카드"><span class="back">?</span><span class="front">${p}</span></button>`).join("")}</div>`;
+      `<button class="mem-card" data-i="${i}" aria-label="${i + 1}번 카드"><span class="back">?</span><span class="front">${obj(p)}</span></button>`).join("")}</div>`;
     const cards = [...area.querySelectorAll(".mem-card")];
     const upd = () => status(`찾은 짝 ${matched} / ${n} · 시도 ${tries}번`);
     upd();
     cards.forEach(c => c.addEventListener("click", () => {
       if (busy || c.classList.contains("flip")) return;
-      c.classList.add("flip"); c.setAttribute("aria-label", deck[c.dataset.i]);
+      c.classList.add("flip"); c.setAttribute("aria-label", OBJECTS[deck[c.dataset.i]]);
       open.push(c);
       if (open.length < 2) return;
       tries++; busy = true;

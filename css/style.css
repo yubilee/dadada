@@ -417,3 +417,46 @@ details p { margin-top: 12px; color: var(--ink-2); }
 .logo-img { height: 54px; width: auto; display: block; }
 #site-footer .logo-img { height: 58px; }
 @media (max-width: 560px) { .logo-img { height: 40px; } }
+
+/* ==========================================================
+   사진 · 선 아이콘 (js/media.js)
+   ========================================================== */
+.ico { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.2em; flex: none; }
+.icon .ico { width: 30px; height: 30px; color: var(--c-main); }
+.hero-badge .ico { color: var(--c-connect); }
+.brain-notice .ico, .game-go .ico { color: var(--c-main); }
+.brain-tabs .ico { color: var(--c-main); margin-right: 4px; }
+
+.photo { position: relative; overflow: hidden; margin: 0; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #EFE8F6; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo .photo-fallback { width: 30%; height: 30%; max-width: 64px; max-height: 64px; color: rgba(31, 42, 46, .3); stroke-width: 1.5; }
+.grid > :nth-child(3n+2) .photo, .game-list > :nth-child(3n+2) .photo { background: #E3F2F0; }
+.grid > :nth-child(3n) .photo, .game-list > :nth-child(3n) .photo { background: #FBF1D9; }
+.card-photo { margin: -34px -34px 22px; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
+.prog-card .card-photo { margin-left: -34px; }
+.game-photo { margin: -32px -30px 20px; aspect-ratio: 16 / 10; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
+.game-card .badge { z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.other-photo { aspect-ratio: 16 / 9; border-radius: 12px; margin-bottom: 8px; }
+.other-game span { display: none; }
+
+/* 사물 사진 (게임 · 도안) */
+.obj { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.obj img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.obj em { font-style: normal; font-weight: 800; line-height: 1.2; text-align: center; }
+.mem-card .front { padding: 10%; }
+.mem-card .front .obj em { font-size: clamp(1rem, 3.4vw, 1.5rem); color: var(--ink); }
+.mem-card .front .obj img { border-radius: 10px; background: transparent; }
+.mem-card.done .front .obj img { opacity: .9; }
+.basket .item .item-img { width: 96px; height: 96px; margin: 0 auto 6px; border-radius: 14px; overflow: hidden; background: #fff; }
+.basket .item .item-img .photo-fallback { width: 40px; height: 40px; color: rgba(31, 42, 46, .3); }
+.basket .item .pay-ic { display: grid; place-items: center; height: 96px; }
+.basket .item .pay-ic .ico { width: 48px; height: 48px; color: var(--c-connect); }
+
+/* 큰 아이콘 자리 */
+.result-emoji .ico { width: 64px; height: 64px; color: var(--c-main); stroke-width: 1.6; }
+.level-btn .lv-icon .ico { width: 40px; height: 40px; color: var(--c-connect); stroke-width: 1.7; }
+.seg .ico, .btn .ico, .btn-tool .ico { margin-right: 2px; }
+
+@media (max-width: 560px) {
+  .card-photo, .prog-card .card-photo { margin: -26px -26px 18px; }
+}

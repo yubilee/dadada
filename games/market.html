@@ -28,13 +28,14 @@
 </main>
 
 <footer id="site-footer"></footer>
+<script src="../js/media.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/brain.js"></script>
 <script>
 {
 const ITEMS = [
-  ["🍎", "사과"], ["🥛", "우유"], ["🥚", "달걀"], ["🥬", "배추"], ["🥔", "감자"],
-  ["🐟", "고등어"], ["🧅", "양파"], ["🍞", "식빵"], ["🫘", "두부"], ["🍌", "바나나"]
+  ["apple", "사과"], ["milk", "우유"], ["egg", "달걀"], ["cabbage", "배추"], ["potato", "감자"],
+  ["mackerel", "고등어"], ["onion", "양파"], ["bread", "식빵"], ["tofu", "두부"], ["banana", "바나나"]
 ];
 const won = n => n.toLocaleString("ko-KR") + "원";
 const price = lv => lv === 0 ? (1 + Math.floor(Math.random() * 5)) * 1000 : (2 + Math.floor(Math.random() * 13)) * 500;
@@ -52,8 +53,8 @@ BrainGame.mount("market", {
     });
     runQuiz(area, status, done, qs, (q, el, answer) => {
       el.innerHTML = `<p class="game-ask">${q.change ? `${won(q.paid)}을 내면 <b>거스름돈</b>은 얼마일까요?` : "모두 <b>얼마</b>일까요?"}</p>
-        <div class="basket">${q.items.map(i => `<div class="item"><span>${i.e}</span><b>${i.n}</b><em>${won(i.p)}</em></div>`).join("")}
-          ${q.change ? `<div class="item pay"><span>💵</span><b>낸 돈</b><em>${won(q.paid)}</em></div>` : ""}</div>
+        <div class="basket">${q.items.map(i => `<div class="item">${obj(i.e, "item-img", "shopping-basket")}<b>${i.n}</b><em>${won(i.p)}</em></div>`).join("")}
+          ${q.change ? `<div class="item pay"><span class="pay-ic">${ic("receipt")}</span><b>낸 돈</b><em>${won(q.paid)}</em></div>` : ""}</div>
         <div class="choice-row">${q.opts.map(o => `<button class="choice" data-v="${o}">${won(o)}</button>`).join("")}</div>`;
       const btns = [...el.querySelectorAll(".choice")];
       btns.forEach(b => b.addEventListener("click", () => markChoice(btns, b.dataset.v, q.answerV, () => answer(+b.dataset.v === q.answerV))));

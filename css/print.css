@@ -144,3 +144,12 @@
 .match.big .m-col { gap: 24mm; }
 .match.big .pic { font-size: 48pt; }
 .match.big .word { font-size: 26pt; }
+
+/* 사물 사진 (도안) */
+.m-col .obj.pic { width: 24mm; height: 24mm; border-radius: 3mm; overflow: hidden; }
+.m-col .obj.pic em { font-size: 14pt; }
+.match.big .m-col .obj.pic { width: 32mm; height: 32mm; }
+.match.dense .m-col .obj.pic { width: 19mm; height: 19mm; }
+.answer-grid .obj.ans-pic { display: inline-grid; width: 11mm; height: 11mm; vertical-align: middle; }
+.answer-grid .obj.ans-pic em { font-size: 9pt; }
+.sheet-level .ico, .sheet-foot .ico { width: 1em; height: 1em; }

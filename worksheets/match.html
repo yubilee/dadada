@@ -29,13 +29,14 @@
 </main>
 
 <footer id="site-footer"></footer>
+<script src="../js/media.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/brain.js"></script>
 <script src="../js/worksheet.js"></script>
 <script>
 {
-const PICS = [["🍎","사과"],["🍌","바나나"],["🍇","포도"],["🍓","딸기"],["🍉","수박"],["🥕","당근"],["🌽","옥수수"],
-  ["🐶","강아지"],["🐱","고양이"],["🐔","닭"],["🐟","물고기"],["🌻","해바라기"],["☂️","우산"],["👓","안경"],["⏰","시계"],["🚲","자전거"]];
+const PICS = ["apple","banana","grape","strawberry","watermelon","carrot","corn","dog","cat","chicken","fish","sunflower","umbrella","glasses","clock","bicycle"]
+  .map(k => [k, OBJECTS[k]]);
 const HANGUL = "가나다라마바사아".split("");
 SheetMaker.mount("match", {
   build(lv) {
@@ -44,10 +45,10 @@ SheetMaker.mount("match", {
     const asWord = lv > 0;
     const guide = asWord ? "왼쪽 그림과 알맞은 낱말을 선으로 이어 주세요." : "왼쪽 그림과 똑같은 그림을 오른쪽에서 찾아 선으로 이어 주세요.";
     const body = `<div class="match ${n > 6 ? "dense" : n < 5 ? "big" : ""}">
-      <ol class="m-col">${left.map((p, i) => `<li><b>${i + 1}</b><span class="pic">${p[0]}</span><i class="dot"></i></li>`).join("")}</ol>
-      <ol class="m-col right">${right.map((p, i) => `<li><i class="dot"></i>${asWord ? `<span class="word">${p[1]}</span>` : `<span class="pic">${p[0]}</span>`}<b>${HANGUL[i]}</b></li>`).join("")}</ol>
+      <ol class="m-col">${left.map((p, i) => `<li><b>${i + 1}</b>${obj(p[0], "pic")}<i class="dot"></i></li>`).join("")}</ol>
+      <ol class="m-col right">${right.map((p, i) => `<li><i class="dot"></i>${asWord ? `<span class="word">${p[1]}</span>` : `${obj(p[0], "pic")}`}<b>${HANGUL[i]}</b></li>`).join("")}</ol>
     </div>`;
-    const answer = `<div class="answer-grid">${left.map((p, i) => `<div><b>${i + 1}</b> ${p[0]} → <b>${HANGUL[right.indexOf(p)]}</b> ${asWord ? p[1] : ""}</div>`).join("")}</div>`;
+    const answer = `<div class="answer-grid">${left.map((p, i) => `<div><b>${i + 1}</b> ${obj(p[0], "ans-pic")} → <b>${HANGUL[right.indexOf(p)]}</b> ${asWord ? p[1] : ""}</div>`).join("")}</div>`;
     return { guide, body, answer };
   }
 });
